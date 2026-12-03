@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0a1020" />
-<title>중고차 직접 매입 · 수출 시세 비교 · 대차 상담 | 처음차 안팀장</title>
-<meta name="description" content="주행거리 많은 차·연식 오래된 차도 헐값에 넘기지 마세요. 국내 매입과 해외 수출 시세를 비교해 정식 매매상사가 최고가로 직접 매입합니다. 무료 상담." />
+<title>중고차 구매 · 최고가 매입 · 대차 · 수출 상담 | 처음차 안팀장</title>
+<meta name="description" content="중고차 구매 상담부터 내 차 최고가 매입, 타던 차 대차, 수출 시세 비교까지 한 곳에서. 살 때는 실매물로 예산·용도에 맞춰 상담하고, 팔 때는 국내 매입과 해외 수출 시세를 비교합니다. 상담 무료." />
 <style>
   :root{
     --navy-900:#070c17;
@@ -248,7 +248,16 @@
   .field{margin-bottom:15px}
   .field > label.lbl{display:block;font-size:13px;font-weight:700;color:#dbe4f1;margin-bottom:8px;letter-spacing:-.01em}
   .field .req{color:var(--gold);font-weight:800;margin-left:3px}
+  .field .opt{color:var(--muted-2);font-weight:600;margin-left:4px;font-size:11.5px}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg.seg-3{grid-template-columns:1fr;gap:7px}
+  .seg.seg-3 label{
+    flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+    text-align:left;padding:10px 14px;min-height:56px;
+  }
+  .seg.seg-3 label b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .seg.seg-3 label small{display:block;font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
+  .seg.seg-3 input:checked + label small{color:rgba(27,20,5,.72)}
   .seg input{position:absolute;opacity:0;pointer-events:none}
   .seg label{
     display:flex;align-items:center;justify-content:center;text-align:center;
@@ -419,22 +428,23 @@
   <!-- 히어로 -->
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>중고차 직접 매입 · 수출 시세 비교</span>
+      <span class="eyebrow"><span class="dot"></span>중고차 구매 · 최고가 매입 · 대차 · 수출</span>
 
       <h1>
-        내 차, 헐값에<br />
-        <span class="accent">넘기지 마세요</span>
+        중고차 구매부터<br />
+        <span class="accent">내 차 최고가 매입까지</span>
       </h1>
 
       <p class="lead">
-        주행거리 많은 차, 연식 오래된 차도 그냥 넘기지 마세요.
-        <b>국내 매입과 해외 수출 시세를 비교</b>해 정식 매매상사가 최고가로 직접 매입합니다.
+        살 때는 <b>실매물로 예산·용도에 맞춰</b> 상담하고,
+        팔 때는 <b>국내 매입과 해외 수출 시세를 비교</b>해 최고가로 매입합니다.
+        타던 차 대차 상담도 한 번에 받으세요.
       </p>
 
       <div class="cta-row">
         <a class="btn btn-primary" href="#quote">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          무료 최고가 견적 신청
+          무료 상담 신청
         </a>
         <a class="btn btn-ghost" href="tel:01054447944">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -445,29 +455,29 @@
 
       <div class="hero-card">
         <div class="hc-top">
-          <b>3가지 방법 한 번에 비교</b>
+          <b>3가지 상담 한 번에</b>
           <span>무료 상담</span>
         </div>
         <div class="paths">
           <div class="path">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 0 1 9.4 10h5.2a2 2 0 0 1 1.9 1.5L18 17"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9 7h6"/></svg>
-            <b>국내 매입</b>
-            <small>최고가 비교</small>
+            <b>내 차 팔기</b>
+            <small>매입·수출 비교</small>
           </div>
           <div class="path">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
-            <b>수출 매입</b>
-            <small>해외 시세 비교</small>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <b>중고차 구매</b>
+            <small>실매물 맞춤</small>
           </div>
           <div class="path">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3"/><path d="M20 17H9l3 3"/></svg>
-            <b>대차 상담</b>
-            <small>새 차 교체 시</small>
+            <b>타던 차 대차</b>
+            <small>매입+구매 동시</small>
           </div>
         </div>
         <div class="hc-foot">
-          <span class="badge-ok">비교 후 결정</span>
-          세 가지 금액을 확인하고 유리한 쪽으로 진행하세요
+          <span class="badge-ok">상담 무료</span>
+          상담 유형만 고르면 나머지는 연락드려 맞춰드립니다
         </div>
       </div>
 
@@ -475,7 +485,7 @@
         <span><b>당일</b> 출장 방문</span>
         <span><b>당일</b> 송금</span>
         <span>서류 <b>원스톱</b></span>
-        <span>상담 <b>무료</b></span>
+        <span>시승·확인 후 <b>결정</b></span>
       </div>
     </div>
   </section>
@@ -485,8 +495,8 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">WHY US</p>
-        <h2>그냥 파는 것보다,<br />비교하고 파는 게 유리합니다</h2>
-        <p>한 곳에서 국내 매입과 수출 시세를 같이 확인하니 손해 보실 일이 없습니다.</p>
+        <h2>사는 일도 파는 일도,<br />한 사람에게 맡기면 편합니다</h2>
+        <p>매입·구매·대차를 따로 알아볼 필요 없이 한 자리에서 상담받으세요.</p>
       </div>
 
       <div class="cards">
@@ -495,17 +505,17 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 3-4 6 7"/><path d="M3 21h18"/><path d="M7 5h4"/></svg>
           </div>
           <div class="num">01</div>
-          <h3>국내 매입 · 수출 시세를<br />한 번에 비교</h3>
+          <h3>내 차는 국내 매입 · 수출<br />시세를 한 번에 비교</h3>
           <p>같은 차라도 어디에 파느냐에 따라 금액이 달라집니다. 국내 매입가와 해외 수출 시세를 함께 확인해 가장 유리한 금액으로 안내드립니다.</p>
         </article>
 
         <article class="card">
           <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/><path d="M8 11h6"/></svg>
           </div>
           <div class="num">02</div>
-          <h3>주행거리 많은 차 · 노후차 · 사고차도 OK</h3>
-          <p>당일 출장 방문으로 차량 상태를 직접 확인하고 <strong>당일 송금</strong>까지 진행합니다. 국내 매입이 어려운 차량도 수출 시세로 더 나은 조건을 찾을 수 있습니다.</p>
+          <h3>살 때는 실매물로<br />예산 · 용도 맞춤 상담</h3>
+          <p>지금 있는 <strong>실매물</strong>을 기준으로 상담합니다. 예산과 용도(출퇴근·가족·영업)를 알려주시면 후보를 추려 안내드리고, 성능점검기록부와 사고 이력도 같이 확인합니다.</p>
         </article>
 
         <article class="card">
@@ -513,8 +523,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 14l2 2 4-4"/></svg>
           </div>
           <div class="num">03</div>
-          <h3>이전 등록부터 수출 서류까지 원스톱</h3>
-          <p>이전 등록, 수출 시 말소 서류까지 한 번에 처리합니다. 서류 때문에 다시 발품 파실 일 없습니다.</p>
+          <h3>매입 · 구매 · 대차를<br />한 번에 정리</h3>
+          <p>타던 차 매입가를 새 차 구입 조건에 반영하는 대차 상담도 가능합니다. 이전 등록부터 수출 시 말소 서류까지 한 번에 처리합니다.</p>
         </article>
       </div>
     </div>
@@ -525,28 +535,28 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">COMPARE</p>
-        <h2>내 차에는 어떤 방법이 맞을까요?</h2>
+        <h2>지금 상황에 맞는 상담은?</h2>
       </div>
 
       <div class="cmp">
         <div class="cmp-row">
           <div class="cmp-head">
-            <span class="tag tag-dom">국내 최고가 매입</span>
-            <b>상태·시세가 무난한 차</b>
+            <span class="tag tag-dom">내 차 팔기</span>
+            <b>헐값에 넘기기 아까운 차</b>
           </div>
-          <p class="cmp-body">국내에 시세가 형성된 차량은 <em>국내 매입가로 최고가</em>를 받는 게 유리한 경우가 많습니다. 확인 후 당일 송금까지 진행합니다.</p>
+          <p class="cmp-body">국내 시세가 형성된 차는 <em>국내 매입가</em>로, 국내 시세가 낮게 잡히는 차는 <em>해외 수출 시세</em>로 비교해 더 나은 쪽으로 안내합니다.</p>
         </div>
         <div class="cmp-row">
           <div class="cmp-head">
-            <span class="tag tag-exp">수출 시세 매입</span>
-            <b>국내 시세가 낮게 잡힌 차</b>
+            <span class="tag tag-exp">중고차 구매</span>
+            <b>믿을 만한 실매물을 찾는 중</b>
           </div>
-          <p class="cmp-body">국내에서 <em>가격이 낮게 잡히는 차량</em>도 해외 수요가 있으면 더 나은 금액이 나올 수 있습니다. 수출 절차와 말소 서류까지 함께 진행합니다.</p>
+          <p class="cmp-body">예산과 용도에 맞는 <em>실매물을 추려서</em> 상담합니다. 성능점검기록부·사고 이력까지 함께 확인하고 결정하세요.</p>
         </div>
         <div class="cmp-row">
           <div class="cmp-head">
-            <span class="tag tag-trade">대차 상담</span>
-            <b>새 차로 바꾸실 계획</b>
+            <span class="tag tag-trade">타던 차 대차</span>
+            <b>타던 차 팔고 새 차로 바꿀 계획</b>
           </div>
           <p class="cmp-body">타던 차의 <em>매입가를 새 차 구입 조건에 반영</em>해 상담합니다. 매입과 구입을 한 번에 정리하실 수 있습니다.</p>
         </div>
@@ -571,15 +581,22 @@
         <div class="rec">
           <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
           <div>
-            <b>다른 곳에서 견적을 받아보고 비교 중이신 분</b>
+            <b>다른 곳에서 견적·시세를 비교 중이신 분</b>
             <span>이미 받은 견적과 비교해 보세요. 더 나은 조건이면 그쪽으로 진행하시면 됩니다.</span>
           </div>
         </div>
         <div class="rec">
           <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
           <div>
-            <b>주행거리가 많아 헐값에 넘길까 고민 중이신 분</b>
-            <span>무조건 싸게 넘길 필요 없습니다. 국내 시세와 수출 시세를 같이 확인하고 결정하세요.</span>
+            <b>처음 중고차를 사는데 뭘 봐야 할지 모르겠는 분</b>
+            <span>예산과 용도만 알려주시면 후보를 추려 드립니다. 성능점검기록부와 사고 이력도 같이 확인합니다.</span>
+          </div>
+        </div>
+        <div class="rec">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div>
+            <b>타던 차 팔고 새 차로 바꾸려는 분</b>
+            <span>매입가와 구입 조건을 한 번에 상담받으세요. 두 번 발품 파실 일 없습니다.</span>
           </div>
         </div>
         <div class="rec">
@@ -603,52 +620,51 @@
       <ol class="steps">
         <li class="step">
           <span class="n">1</span>
-          <div><b>견적 신청</b><p>차량명·연식·지역·연락처만 남겨주세요. 1분이면 충분합니다.</p></div>
+          <div><b>상담 신청</b><p>상담 유형만 고르고 연락처를 남겨주세요. 1분이면 충분합니다.</p></div>
         </li>
         <li class="step">
           <span class="n">2</span>
-          <div><b>매입 · 수출 시세 비교 안내</b><p>국내 매입가와 수출 시세를 비교해 가장 유리한 조건을 알려드립니다.</p></div>
+          <div><b>유형별 맞춤 상담</b><p>파는 차는 매입·수출 시세를, 살 차는 실매물 후보를 정리해 안내드립니다.</p></div>
         </li>
         <li class="step">
           <span class="n">3</span>
-          <div><b>출장 방문 · 차량 확인</b><p>원하시는 시간에 방문해 차량 상태를 확인합니다.</p></div>
+          <div><b>방문 확인 · 시승</b><p>원하시는 시간에 방문해 차량 상태를 확인하고, 구매는 시승까지 함께합니다.</p></div>
         </li>
         <li class="step">
           <span class="n">4</span>
-          <div><b>당일 송금 · 서류 처리</b><p>이전 등록 또는 수출 서류까지 한 번에 마무리합니다.</p></div>
+          <div><b>송금 · 인도 · 서류 처리</b><p>매입은 당일 송금, 구매는 인도와 이전 등록까지 한 번에 마무리합니다.</p></div>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 견적 폼 -->
+  <!-- 상담 신청 폼 -->
   <div class="wrap">
     <section class="quote" id="quote">
       <div class="q-head">
-        <span class="pill">무료 견적</span>
-        <h2>간편 무료 견적 신청</h2>
+        <span class="pill">무료 상담</span>
+        <h2>간편 무료 상담 신청</h2>
         <p>1분이면 끝납니다. 확인 후 바로 연락드립니다.</p>
       </div>
 
       <form id="quoteForm" novalidate>
         <div class="field">
-          <label class="lbl">희망 분야<span class="req">*</span></label>
-          <div class="seg">
-            <input type="radio" name="field" id="f-dom" value="국내 최고가 매입" checked />
-            <label for="f-dom">국내 최고가 매입</label>
-            <input type="radio" name="field" id="f-exp" value="수출 시세 매입" />
-            <label for="f-exp">수출 시세 매입</label>
-            <input type="radio" name="field" id="f-trade" value="타던 차 대차 상담" />
-            <label for="f-trade">타던 차 대차 상담</label>
-            <input type="radio" name="field" id="f-any" value="잘 모름 (유리한 쪽 추천)" />
-            <label for="f-any">잘 모름 · 유리한 쪽 추천</label>
+          <label class="lbl">상담 유형<span class="req">*</span></label>
+          <div class="seg seg-3">
+            <input type="radio" name="field" id="f-sell" value="내 차 팔기 (직접 매입 · 수출 비교)" data-type="sell" checked />
+            <label for="f-sell"><b>내 차 팔기</b><small>직접 매입 · 수출 비교</small></label>
+            <input type="radio" name="field" id="f-buy" value="중고차 구매 (실매물 맞춤 상담)" data-type="buy" />
+            <label for="f-buy"><b>중고차 구매</b><small>실매물 맞춤 상담</small></label>
+            <input type="radio" name="field" id="f-trade" value="타던 차 대차 (매입+구매 동시)" data-type="trade" />
+            <label for="f-trade"><b>타던 차 대차</b><small>매입 + 구매 동시에</small></label>
           </div>
         </div>
 
         <div class="field">
-          <label class="lbl" for="car">차량명 및 연식<span class="req">*</span></label>
+          <label class="lbl" for="car"><span id="carLabel">차량명 및 연식</span><span class="req">*</span></label>
           <input class="inp" id="car" name="car" type="text" inputmode="text" placeholder="예: 2015 그랜저 HG" autocomplete="off" />
-          <p class="err-msg" id="err-car">차량명과 연식을 입력해 주세요.</p>
+          <p class="hint" id="carHint">지금 타고 계신 차의 차종과 연식을 적어주세요.</p>
+          <p class="err-msg" id="err-car">차량 정보를 입력해 주세요.</p>
         </div>
 
         <div class="field">
@@ -664,6 +680,12 @@
           <p class="err-msg" id="err-phone">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
         </div>
 
+        <div class="field">
+          <label class="lbl" for="memo">메모<span class="opt">(선택)</span></label>
+          <input class="inp" id="memo" name="memo" type="text" inputmode="text" placeholder="예: 예산 3,000만원대 / 주말 상담 희망" autocomplete="off" />
+          <p class="hint" id="memoHint">예산·용도·상담 희망 시간 등을 자유롭게 적어주시면 더 정확히 안내드립니다.</p>
+        </div>
+
         <div class="consent">
           <div class="row">
             <input type="checkbox" id="agree" name="agree" />
@@ -672,16 +694,16 @@
           <details>
             <summary></summary>
             <p class="policy">
-              <span>수집 항목</span> 이름 · 연락처 · 차량 정보(차량명·연식) · 지역<br />
-              <span>이용 목적</span> 중고차 매입·수출·대차 상담 및 안내<br />
+              <span>수집 항목</span> 이름 · 연락처 · 차량 정보(차량명·연식) · 지역 · 문의 메모<br />
+              <span>이용 목적</span> 중고차 매입·구매·대차·수출 상담 및 안내<br />
               <span>보유 기간</span> 상담 목적 달성 후 파기<br />
-              동의를 거부하실 수 있으나, 이 경우 견적 상담이 어렵습니다.
+              동의를 거부하실 수 있으나, 이 경우 상담이 어렵습니다.
             </p>
           </details>
           <p class="err-msg" id="err-agree">개인정보 수집 및 이용에 동의해 주세요.</p>
         </div>
 
-        <button class="submit" type="submit">무료 최고가 견적 신청하기</button>
+        <button class="submit" type="submit">무료 상담 신청하기</button>
         <p class="form-foot">접수된 상담 내용은 담당자가 확인 후 연락드립니다.</p>
       </form>
     </section>
@@ -721,7 +743,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
       <span>전화 상담<small>010-5444-7944</small></span>
     </a>
-    <a class="fc-quote" href="#quote">견적 신청 바로가기</a>
+    <a class="fc-quote" href="#quote">상담 신청 바로가기</a>
   </div>
 </div>
 
@@ -753,6 +775,54 @@
 
     function show(el, on) { el.classList.toggle('on', !!on); }
     function markErr(el, on) { el.classList.toggle('err', !!on); }
+
+    /* 상담 유형별 문구 */
+    var TYPES = {
+      sell: {
+        label: '차량명 및 연식',
+        ph: '예: 2015 그랜저 HG',
+        hint: '지금 타고 계신 차의 차종과 연식을 적어주세요.',
+        err: '차량명과 연식을 입력해 주세요.',
+        memoPh: '예: 주행거리 12만km / 사고 이력 있음',
+        memoHint: '주행거리·사고 이력·차량 상태를 적어주시면 시세 안내가 더 정확해집니다.'
+      },
+      buy: {
+        label: '희망 차종 · 예산',
+        ph: '예: 쏘렌토 하이브리드 / 3,000만원대',
+        hint: '찾고 계신 차종과 예산을 적어주세요.',
+        err: '희망 차종과 예산을 입력해 주세요.',
+        memoPh: '예: 가족용 SUV / 출퇴근 연비 중시',
+        memoHint: '용도·승차 인원·연비 등 조건을 적어주시면 후보를 추려 안내드립니다.'
+      },
+      trade: {
+        label: '타던 차 · 바꿀 차',
+        ph: '예: 2015 그랜저 HG → 2021 쏘렌토',
+        hint: '지금 타는 차와 바꾸실 차를 적어주세요.',
+        err: '타던 차와 바꿀 차를 입력해 주세요.',
+        memoPh: '예: 예산 2,000만원 보태서 교체 희망',
+        memoHint: '추가로 보태실 금액·시기를 적어주시면 상담이 빨라집니다.'
+      }
+    };
+
+    function currentType() {
+      var picked = form.querySelector('input[name="field"]:checked');
+      return (picked && picked.getAttribute('data-type')) || 'sell';
+    }
+
+    function applyType() {
+      var t = TYPES[currentType()] || TYPES.sell;
+      document.getElementById('carLabel').textContent = t.label;
+      document.getElementById('carHint').textContent = t.hint;
+      document.getElementById('err-car').textContent = t.err;
+      document.getElementById('car').placeholder = t.ph;
+      document.getElementById('memo').placeholder = t.memoPh;
+      document.getElementById('memoHint').textContent = t.memoHint;
+    }
+
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="field"]'), function (r) {
+      r.addEventListener('change', applyType);
+    });
+    applyType();
 
     // 연락처 자동 하이픈
     var phone = document.getElementById('phone');
@@ -799,21 +869,24 @@
       }
 
       var field = (form.querySelector('input[name="field"]:checked') || {}).value || '-';
+      var memo = document.getElementById('memo');
       var payload = {
         category: field,
         car: car.value.trim(),
         region: region.value.trim(),
         phone: phone.value,
+        memo: memo.value.trim(),
         agree: agree.checked ? '동의' : '미동의'
       };
 
       function openModal() {
         mock.innerHTML =
           '<b style="color:#c8d3e2">접수 내용</b><br />' +
-          '분야 : ' + payload.category + '<br />' +
+          '상담 유형 : ' + payload.category + '<br />' +
           '차량 : ' + payload.car + '<br />' +
           '지역 : ' + payload.region + '<br />' +
-          '연락처 : ' + payload.phone;
+          '연락처 : ' + payload.phone +
+          (payload.memo ? '<br />메모 : ' + payload.memo : '');
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -835,6 +908,7 @@
         body: new URLSearchParams(payload).toString()
       }).then(function () {
         form.reset();
+        applyType();
         openModal();
       }).catch(function () {
         alert('접수 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 010-5444-7944로 전화 주세요.');
