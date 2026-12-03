@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1020" />
+<title>중고차 직접 매입 · 수출 시세 비교 · 대차 상담 | 처음차 안팀장</title>
+<meta name="description" content="주행거리 많은 차·연식 오래된 차도 헐값에 넘기지 마세요. 국내 매입과 해외 수출 시세를 비교해 정식 매매상사가 최고가로 직접 매입합니다. 무료 상담." />
+<style>
+  :root{
+    --navy-900:#070c17;
+    --navy-800:#0a1020;
+    --navy-700:#0e1729;
+    --navy-600:#131f36;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --gold:#e3bc63;
+    --gold-deep:#c99f3f;
+    --gold-soft:rgba(227,188,99,.12);
+    --blue:#4d8dff;
+    --blue-soft:rgba(77,141,255,.13);
+    --text:#eef2f9;
+    --muted:#9aa7bd;
+    --muted-2:#7a879e;
+    --ok:#3ddc97;
+    --radius:18px;
+    --shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 50% -180px, rgba(77,141,255,.20), transparent 70%),
+      radial-gradient(700px 420px at 100% 240px, rgba(227,188,99,.10), transparent 70%),
+      var(--navy-800);
+    color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    letter-spacing:-.01em;
+    padding-bottom:96px;
+    overflow-x:hidden;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:480px;margin:0 auto;padding:0 20px}
+  .section{padding:44px 0 8px;scroll-margin-top:70px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--gold);
+    background:var(--gold-soft);
+    border:1px solid rgba(227,188,99,.28);
+    padding:6px 12px;border-radius:999px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(227,188,99,.18)}
+  .sec-head{margin:0 0 18px}
+  .sec-head .kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue);margin:0 0 8px;text-transform:uppercase}
+  .sec-head h2{font-size:23px;line-height:1.36;margin:0;font-weight:800;letter-spacing:-.03em}
+  .sec-head p{margin:9px 0 0;color:var(--muted);font-size:14.5px}
+
+  /* ── top bar ── */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(8,13,26,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand .mark{
+    width:32px;height:32px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(145deg,#f0d493,var(--gold-deep));
+    color:#20180a;display:grid;place-items:center;font-weight:900;font-size:15px;
+    box-shadow:0 6px 16px rgba(201,159,63,.3);
+  }
+  .brand .txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand .txt b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .brand .txt span{font-size:11px;color:var(--muted-2);letter-spacing:.01em}
+  .top-call{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:var(--gold);
+    border:1px solid rgba(227,188,99,.35);background:rgba(227,188,99,.08);
+    padding:8px 12px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ── hero ── */
+  .hero{padding:26px 0 10px}
+  .hero h1{
+    font-size:30px;line-height:1.28;letter-spacing:-.035em;margin:16px 0 0;font-weight:900;
+    text-wrap:balance;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(100deg,#f4d792 0%,var(--gold) 45%,#e9c478 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lead{margin:13px 0 0;color:#c2cede;font-size:14.5px;line-height:1.64}
+  .hero .lead b{color:#fff;font-weight:700}
+  .cta-row{display:flex;flex-direction:column;gap:10px;margin:19px 0 0}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:54px;border-radius:14px;border:0;cursor:pointer;
+    font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+    transition:transform .12s ease,filter .12s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:linear-gradient(180deg,#f2d391,var(--gold) 55%,var(--gold-deep));
+    color:#1b1405;box-shadow:0 12px 28px rgba(201,159,63,.28),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,.045);color:var(--text);
+    border:1px solid var(--line-strong);
+  }
+  .btn-ghost .tel{color:var(--gold);font-weight:800;letter-spacing:.01em}
+  .btn-sub{font-size:12px;color:var(--muted-2);text-align:center;margin:9px 0 0}
+
+  .hero-card{
+    margin:18px 0 0;padding:15px;border-radius:var(--radius);
+    background:linear-gradient(165deg,rgba(21,33,56,.95),rgba(12,19,34,.95));
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .hero-card .hc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .hero-card .hc-top b{font-size:13px;color:#dbe4f1;font-weight:700}
+  .hero-card .hc-top span{font-size:11px;color:var(--muted-2)}
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .path{
+    text-align:center;padding:12px 4px 11px;border-radius:12px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);
+  }
+  .path svg{margin:0 auto 7px;width:22px;height:22px;color:var(--gold)}
+  .path b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+  .path small{display:block;font-size:10.5px;color:var(--muted-2);margin-top:3px}
+  .hc-foot{
+    margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.12);
+    display:flex;align-items:center;gap:8px;font-size:12px;color:#c8d3e2;
+  }
+  .hc-foot .badge-ok{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#06301f;background:var(--ok);
+    padding:3px 8px;border-radius:6px;letter-spacing:0;
+  }
+
+  .trust{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 0}
+  .trust span{
+    font-size:12px;color:#cbd6e5;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+  }
+  .trust span b{color:var(--gold)}
+
+  /* ── strengths ── */
+  .cards{display:flex;flex-direction:column;gap:12px}
+  .card{
+    padding:18px 17px;border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(20,31,52,.9),rgba(11,17,30,.9));
+    border:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0 auto 0 0;width:3px;
+    background:linear-gradient(180deg,var(--gold),rgba(227,188,99,0));
+  }
+  .card .num{
+    font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--gold-deep);
+  }
+  .card h3{margin:8px 0 0;font-size:16.5px;line-height:1.42;font-weight:800;letter-spacing:-.025em}
+  .card p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.62}
+  .card p strong{color:#e9eef7;font-weight:700;white-space:nowrap}
+  .card .icon{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--gold-soft);border:1px solid rgba(227,188,99,.22);color:var(--gold);margin-bottom:12px;
+  }
+  .card .icon svg{width:20px;height:20px}
+
+  /* ── compare ── */
+  .cmp{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(160deg,rgba(20,31,52,.9),rgba(11,17,30,.9));
+  }
+  .cmp-row{padding:15px 16px;border-top:1px solid var(--line)}
+  .cmp-row:first-child{border-top:0}
+  .cmp-head{display:block}
+  .cmp-head .tag{
+    display:inline-block;margin-bottom:8px;
+    font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.02em;
+  }
+  .tag-dom{background:rgba(227,188,99,.16);color:var(--gold);border:1px solid rgba(227,188,99,.3)}
+  .tag-trade{background:rgba(255,255,255,.07);color:#c6d2e3;border:1px solid var(--line-strong)}
+  .tag-exp{background:var(--blue-soft);color:#8fbcff;border:1px solid rgba(77,141,255,.32)}
+  .cmp-head b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .cmp-body{margin:7px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+  .cmp-body em{font-style:normal;color:#dfe7f3;font-weight:600}
+  .cmp-note{
+    margin:12px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.55;
+    display:flex;gap:6px;align-items:flex-start;
+  }
+  .cmp-note svg{flex:0 0 auto;width:14px;height:14px;margin-top:2px;color:var(--muted-2)}
+
+  /* ── recommend ── */
+  .rec-list{display:flex;flex-direction:column;gap:10px}
+  .rec{
+    display:flex;gap:12px;align-items:flex-start;padding:15px 15px;border-radius:14px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);
+  }
+  .rec .chk{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:rgba(61,220,151,.14);border:1px solid rgba(61,220,151,.35);color:var(--ok);margin-top:1px;
+  }
+  .rec .chk svg{width:13px;height:13px}
+  .rec b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+  .rec span{display:block;font-size:12.5px;color:var(--muted-2);margin-top:4px;line-height:1.55}
+
+  /* ── process ── */
+  .steps{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+  .step{display:flex;gap:13px;position:relative;padding-bottom:18px}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:14px;top:30px;bottom:0;width:1px;
+    background:linear-gradient(180deg,rgba(227,188,99,.4),rgba(255,255,255,.06));
+  }
+  .step .n{
+    flex:0 0 auto;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:900;color:var(--gold);background:#0d1524;
+    border:1px solid rgba(227,188,99,.4);
+  }
+  .step b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .step p{margin:3px 0 0;font-size:12.5px;color:var(--muted-2);line-height:1.55}
+
+  /* ── form ── */
+  .quote{
+    margin-top:44px;padding:22px 18px 20px;border-radius:22px;
+    background:
+      radial-gradient(400px 200px at 50% 0%, rgba(77,141,255,.16), transparent 70%),
+      linear-gradient(170deg,#101c31,#0a1120);
+    border:1px solid rgba(227,188,99,.22);
+    box-shadow:0 20px 46px rgba(0,0,0,.4);
+    scroll-margin-top:72px;
+  }
+  .quote .q-head{text-align:center;margin-bottom:18px}
+  .quote .q-head .pill{
+    display:inline-block;font-size:11.5px;font-weight:800;color:#0b1220;background:var(--gold);
+    padding:4px 10px;border-radius:6px;letter-spacing:.02em;
+  }
+  .quote .q-head h2{font-size:21.5px;margin:11px 0 0;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+  .quote .q-head p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .field{margin-bottom:15px}
+  .field > label.lbl{display:block;font-size:13px;font-weight:700;color:#dbe4f1;margin-bottom:8px;letter-spacing:-.01em}
+  .field .req{color:var(--gold);font-weight:800;margin-left:3px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:46px;padding:8px 6px;border-radius:11px;cursor:pointer;
+    font-size:13px;font-weight:700;color:#c3cfdf;letter-spacing:-.02em;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    transition:all .14s ease;
+  }
+  .seg input:checked + label{
+    color:#1b1405;background:linear-gradient(180deg,#f2d391,var(--gold));
+    border-color:var(--gold);box-shadow:0 8px 18px rgba(201,159,63,.22);
+  }
+  .seg input:focus-visible + label{outline:2px solid var(--blue);outline-offset:2px}
+  .inp{
+    width:100%;min-height:50px;padding:13px 14px;border-radius:12px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line-strong);
+    color:var(--text);font-size:15.5px;font-family:inherit;letter-spacing:-.01em;
+    transition:border-color .14s ease,background .14s ease;
+  }
+  .inp::placeholder{color:#5f6c83}
+  .inp:focus{outline:none;border-color:rgba(227,188,99,.7);background:rgba(255,255,255,.07)}
+  .inp.err{border-color:#ff6b6b;background:rgba(255,107,107,.08)}
+  .hint{font-size:11.5px;color:var(--muted-2);margin:6px 0 0}
+  .err-msg{display:none;font-size:11.5px;color:#ff8a8a;margin:6px 0 0}
+  .err-msg.on{display:block}
+
+  .consent{
+    margin:18px 0 0;padding:14px;border-radius:12px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);
+  }
+  .consent .row{display:flex;gap:10px;align-items:flex-start}
+  .consent input[type="checkbox"]{
+    -webkit-appearance:none;appearance:none;flex:0 0 auto;
+    width:21px;height:21px;margin:1px 0 0;border-radius:6px;cursor:pointer;
+    background:rgba(255,255,255,.07);border:1px solid var(--line-strong);position:relative;
+  }
+  .consent input[type="checkbox"]:checked{background:var(--gold);border-color:var(--gold)}
+  .consent input[type="checkbox"]:checked::after{
+    content:"";position:absolute;left:6.5px;top:2.5px;width:6px;height:11px;
+    border:solid #1b1405;border-width:0 2px 2px 0;transform:rotate(42deg);
+  }
+  .consent input[type="checkbox"].err{border-color:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.15)}
+  .consent label{font-size:12.5px;color:#c8d3e2;line-height:1.5;cursor:pointer}
+  .consent label b{color:var(--gold);font-weight:800}
+  .consent details{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+  .consent summary{font-size:11.5px;color:var(--muted-2);cursor:pointer;list-style:none}
+  .consent summary::-webkit-details-marker{display:none}
+  .consent summary::before{content:"내용 보기 ▾";font-weight:700;color:#9fb0c8}
+  .consent details[open] summary::before{content:"접기 ▴"}
+  .consent .policy{margin:8px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.7}
+  .consent .policy span{color:#b9c6d8}
+
+  .submit{
+    width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;cursor:pointer;
+    background:linear-gradient(180deg,#f4d894,var(--gold) 55%,var(--gold-deep));
+    color:#1b1405;font-size:17px;font-weight:900;letter-spacing:-.02em;
+    box-shadow:0 14px 30px rgba(201,159,63,.3),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .12s ease;
+  }
+  .submit:active{transform:scale(.988)}
+  .form-foot{margin:11px 0 0;text-align:center;font-size:11px;color:var(--muted-2);line-height:1.6}
+
+  /* ── footer ── */
+  footer{margin-top:40px;padding:26px 0 26px;border-top:1px solid var(--line);background:rgba(0,0,0,.22)}
+  .foot-brand{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .foot-brand .mark{
+    width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#f0d493,var(--gold-deep));
+    color:#20180a;display:grid;place-items:center;font-weight:900;font-size:14px;
+  }
+  .foot-brand b{font-size:14.5px;font-weight:800}
+  .foot-brand small{display:block;font-size:11px;color:var(--muted-2);font-weight:500;margin-top:1px}
+  .biz{list-style:none;margin:0;padding:0;font-size:12px;color:var(--muted-2);line-height:1.9}
+  .biz li{display:flex;gap:8px}
+  .biz li span{flex:0 0 auto;color:#6d7b93;min-width:74px}
+  .biz li em{font-style:normal;color:#a7b4c8}
+  .biz li em.lic{color:#c8d3e2;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .biz .sep{height:8px}
+  .copy{margin:16px 0 0;font-size:11px;color:#586576;line-height:1.7}
+
+  /* ── fixed cta ── */
+  .fixed-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(7,12,23,.92);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line-strong);
+    box-shadow:0 -10px 30px rgba(0,0,0,.45);
+  }
+  .fixed-cta .inner{display:flex;gap:9px;max-width:480px;margin:0 auto}
+  .fixed-cta a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;border-radius:13px;font-size:15px;font-weight:800;letter-spacing:-.02em;
+  }
+  .fc-call{
+    flex:0 0 40% !important;background:rgba(255,255,255,.06);
+    border:1px solid var(--line-strong);color:var(--text);
+  }
+  .fc-call svg{width:16px;height:16px;color:var(--gold)}
+  .fc-call small{font-size:10.5px;font-weight:700;color:var(--muted-2);display:block;line-height:1.2}
+  .fc-quote{
+    background:linear-gradient(180deg,#f2d391,var(--gold) 55%,var(--gold-deep));
+    color:#1b1405;box-shadow:0 10px 24px rgba(201,159,63,.28);
+  }
+
+  /* ── modal ── */
+  .modal{
+    position:fixed;inset:0;z-index:80;display:none;
+    align-items:flex-end;justify-content:center;
+    background:rgba(4,8,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .modal.open{display:flex;animation:fade .18s ease}
+  .modal .sheet{
+    width:100%;max-width:480px;background:linear-gradient(180deg,#16233a,#0c1424);
+    border:1px solid var(--line-strong);border-bottom:0;
+    border-radius:22px 22px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));
+    animation:up .26s cubic-bezier(.2,.9,.3,1);
+  }
+  .modal .ic{
+    width:52px;height:52px;border-radius:16px;margin:0 auto 14px;display:grid;place-items:center;
+    background:var(--gold-soft);border:1px solid rgba(227,188,99,.3);color:var(--gold);
+  }
+  .modal .ic svg{width:26px;height:26px}
+  .modal h3{margin:0;text-align:center;font-size:18.5px;font-weight:900;letter-spacing:-.03em}
+  .modal p{margin:10px 0 0;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.65}
+  .modal p b{color:var(--gold)}
+  .modal .mock{
+    margin:16px 0 0;padding:11px 12px;border-radius:11px;font-size:11.5px;color:#9fb0c8;
+    background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.16);line-height:1.6;
+  }
+  .modal button{
+    width:100%;margin-top:16px;min-height:52px;border:0;border-radius:13px;cursor:pointer;
+    background:linear-gradient(180deg,#f2d391,var(--gold));color:#1b1405;
+    font-size:16px;font-weight:900;letter-spacing:-.02em;
+  }
+  @keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  @media (max-width:360px){
+    .hero h1{font-size:26px}
+    .seg{grid-template-columns:1fr}
+    .biz li span{min-width:64px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">차</div>
+      <div class="txt">
+        <b>처음차 안팀장</b>
+        <span>(주)경원모터스 · 팀장 안상훈</span>
+      </div>
+    </div>
+    <a class="top-call" href="tel:01054447944" aria-label="전화 상담 010-5444-7944">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      010-5444-7944
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>중고차 직접 매입 · 수출 시세 비교</span>
+
+      <h1>
+        내 차, 헐값에<br />
+        <span class="accent">넘기지 마세요</span>
+      </h1>
+
+      <p class="lead">
+        주행거리 많은 차, 연식 오래된 차도 그냥 넘기지 마세요.
+        <b>국내 매입과 해외 수출 시세를 비교</b>해 정식 매매상사가 최고가로 직접 매입합니다.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#quote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          무료 최고가 견적 신청
+        </a>
+        <a class="btn btn-ghost" href="tel:01054447944">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화 상담 <span class="tel">010-5444-7944</span>
+        </a>
+      </div>
+      <p class="btn-sub">상담·출장·견적 모두 무료 · 부담 없이 문의하세요</p>
+
+      <div class="hero-card">
+        <div class="hc-top">
+          <b>3가지 방법 한 번에 비교</b>
+          <span>무료 상담</span>
+        </div>
+        <div class="paths">
+          <div class="path">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 0 1 9.4 10h5.2a2 2 0 0 1 1.9 1.5L18 17"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9 7h6"/></svg>
+            <b>국내 매입</b>
+            <small>최고가 비교</small>
+          </div>
+          <div class="path">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
+            <b>수출 매입</b>
+            <small>해외 시세 비교</small>
+          </div>
+          <div class="path">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3"/><path d="M20 17H9l3 3"/></svg>
+            <b>대차 상담</b>
+            <small>새 차 교체 시</small>
+          </div>
+        </div>
+        <div class="hc-foot">
+          <span class="badge-ok">비교 후 결정</span>
+          세 가지 금액을 확인하고 유리한 쪽으로 진행하세요
+        </div>
+      </div>
+
+      <div class="trust">
+        <span><b>당일</b> 출장 방문</span>
+        <span><b>당일</b> 송금</span>
+        <span>서류 <b>원스톱</b></span>
+        <span>상담 <b>무료</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 강점 -->
+  <section class="section" id="strength">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">WHY US</p>
+        <h2>그냥 파는 것보다,<br />비교하고 파는 게 유리합니다</h2>
+        <p>한 곳에서 국내 매입과 수출 시세를 같이 확인하니 손해 보실 일이 없습니다.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 3-4 6 7"/><path d="M3 21h18"/><path d="M7 5h4"/></svg>
+          </div>
+          <div class="num">01</div>
+          <h3>국내 매입 · 수출 시세를<br />한 번에 비교</h3>
+          <p>같은 차라도 어디에 파느냐에 따라 금액이 달라집니다. 국내 매입가와 해외 수출 시세를 함께 확인해 가장 유리한 금액으로 안내드립니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="num">02</div>
+          <h3>주행거리 많은 차 · 노후차 · 사고차도 OK</h3>
+          <p>당일 출장 방문으로 차량 상태를 직접 확인하고 <strong>당일 송금</strong>까지 진행합니다. 국내 매입이 어려운 차량도 수출 시세로 더 나은 조건을 찾을 수 있습니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 14l2 2 4-4"/></svg>
+          </div>
+          <div class="num">03</div>
+          <h3>이전 등록부터 수출 서류까지 원스톱</h3>
+          <p>이전 등록, 수출 시 말소 서류까지 한 번에 처리합니다. 서류 때문에 다시 발품 파실 일 없습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 방법 안내 -->
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">COMPARE</p>
+        <h2>내 차에는 어떤 방법이 맞을까요?</h2>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-row">
+          <div class="cmp-head">
+            <span class="tag tag-dom">국내 최고가 매입</span>
+            <b>상태·시세가 무난한 차</b>
+          </div>
+          <p class="cmp-body">국내에 시세가 형성된 차량은 <em>국내 매입가로 최고가</em>를 받는 게 유리한 경우가 많습니다. 확인 후 당일 송금까지 진행합니다.</p>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-head">
+            <span class="tag tag-exp">수출 시세 매입</span>
+            <b>국내 시세가 낮게 잡힌 차</b>
+          </div>
+          <p class="cmp-body">국내에서 <em>가격이 낮게 잡히는 차량</em>도 해외 수요가 있으면 더 나은 금액이 나올 수 있습니다. 수출 절차와 말소 서류까지 함께 진행합니다.</p>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-head">
+            <span class="tag tag-trade">대차 상담</span>
+            <b>새 차로 바꾸실 계획</b>
+          </div>
+          <p class="cmp-body">타던 차의 <em>매입가를 새 차 구입 조건에 반영</em>해 상담합니다. 매입과 구입을 한 번에 정리하실 수 있습니다.</p>
+        </div>
+      </div>
+
+      <p class="cmp-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>모든 금액은 차량 상태·연식·주행거리·지역 시세를 확인한 뒤 확정됩니다. 상담은 무료입니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 추천 -->
+  <section class="section" id="recommend">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FOR YOU</p>
+        <h2>이런 분들께 특히 추천합니다</h2>
+      </div>
+
+      <div class="rec-list">
+        <div class="rec">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div>
+            <b>다른 곳에서 견적을 받아보고 비교 중이신 분</b>
+            <span>이미 받은 견적과 비교해 보세요. 더 나은 조건이면 그쪽으로 진행하시면 됩니다.</span>
+          </div>
+        </div>
+        <div class="rec">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div>
+            <b>주행거리가 많아 헐값에 넘길까 고민 중이신 분</b>
+            <span>무조건 싸게 넘길 필요 없습니다. 국내 시세와 수출 시세를 같이 확인하고 결정하세요.</span>
+          </div>
+        </div>
+        <div class="rec">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div>
+            <b>당일 현금화가 필요하신 분</b>
+            <span>방문 확인 후 당일 송금으로 진행합니다. 급한 일정도 상담으로 조율해 드립니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 절차 -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">PROCESS</p>
+        <h2>진행은 이렇게 간단합니다</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="n">1</span>
+          <div><b>견적 신청</b><p>차량명·연식·지역·연락처만 남겨주세요. 1분이면 충분합니다.</p></div>
+        </li>
+        <li class="step">
+          <span class="n">2</span>
+          <div><b>매입 · 수출 시세 비교 안내</b><p>국내 매입가와 수출 시세를 비교해 가장 유리한 조건을 알려드립니다.</p></div>
+        </li>
+        <li class="step">
+          <span class="n">3</span>
+          <div><b>출장 방문 · 차량 확인</b><p>원하시는 시간에 방문해 차량 상태를 확인합니다.</p></div>
+        </li>
+        <li class="step">
+          <span class="n">4</span>
+          <div><b>당일 송금 · 서류 처리</b><p>이전 등록 또는 수출 서류까지 한 번에 마무리합니다.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 견적 폼 -->
+  <div class="wrap">
+    <section class="quote" id="quote">
+      <div class="q-head">
+        <span class="pill">무료 견적</span>
+        <h2>간편 무료 견적 신청</h2>
+        <p>1분이면 끝납니다. 확인 후 바로 연락드립니다.</p>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <div class="field">
+          <label class="lbl">희망 분야<span class="req">*</span></label>
+          <div class="seg">
+            <input type="radio" name="field" id="f-dom" value="국내 최고가 매입" checked />
+            <label for="f-dom">국내 최고가 매입</label>
+            <input type="radio" name="field" id="f-exp" value="수출 시세 매입" />
+            <label for="f-exp">수출 시세 매입</label>
+            <input type="radio" name="field" id="f-trade" value="타던 차 대차 상담" />
+            <label for="f-trade">타던 차 대차 상담</label>
+            <input type="radio" name="field" id="f-any" value="잘 모름 (유리한 쪽 추천)" />
+            <label for="f-any">잘 모름 · 유리한 쪽 추천</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="car">차량명 및 연식<span class="req">*</span></label>
+          <input class="inp" id="car" name="car" type="text" inputmode="text" placeholder="예: 2015 그랜저 HG" autocomplete="off" />
+          <p class="err-msg" id="err-car">차량명과 연식을 입력해 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="region">지역<span class="req">*</span></label>
+          <input class="inp" id="region" name="region" type="text" placeholder="예: 인천 서구 / 경기 부천" autocomplete="off" />
+          <p class="err-msg" id="err-region">지역을 입력해 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="phone">연락처<span class="req">*</span></label>
+          <input class="inp" id="phone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" />
+          <p class="hint">연락 가능한 번호를 남겨주세요.</p>
+          <p class="err-msg" id="err-phone">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
+        </div>
+
+        <div class="consent">
+          <div class="row">
+            <input type="checkbox" id="agree" name="agree" />
+            <label for="agree"><b>(필수)</b> 개인정보 수집 및 이용에 동의합니다.</label>
+          </div>
+          <details>
+            <summary></summary>
+            <p class="policy">
+              <span>수집 항목</span> 이름 · 연락처 · 차량 정보(차량명·연식) · 지역<br />
+              <span>이용 목적</span> 중고차 매입·수출·대차 상담 및 안내<br />
+              <span>보유 기간</span> 상담 목적 달성 후 파기<br />
+              동의를 거부하실 수 있으나, 이 경우 견적 상담이 어렵습니다.
+            </p>
+          </details>
+          <p class="err-msg" id="err-agree">개인정보 수집 및 이용에 동의해 주세요.</p>
+        </div>
+
+        <button class="submit" type="submit">무료 최고가 견적 신청하기</button>
+        <p class="form-foot">접수된 상담 내용은 담당자가 확인 후 연락드립니다.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <div class="mark">차</div>
+      <div>
+        <b>처음차 안팀장</b>
+        <small>(주)경원모터스 · 팀장 안상훈</small>
+      </div>
+    </div>
+    <ul class="biz">
+      <li><span>상호</span><em>(주)경원모터스</em></li>
+      <li><span>대표자</span><em>홍성우</em></li>
+      <li><span>사업자등록번호</span><em>615-88-02244</em></li>
+      <li><span>소재지</span><em>인천광역시 서구 염곡로 52, 319호</em></li>
+      <li><span>대표번호</span><em><a href="tel:0322640002">032-264-0002</a></em></li>
+      <li><span>직통</span><em><a href="tel:01054447944">010-5444-7944</a></em></li>
+      <li><span>이메일</span><em><a href="mailto:snow2148@naver.com">snow2148@naver.com</a></em></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><span>담당 종사원</span><em>안상훈 팀장</em></li>
+      <li><span>사원증 번호</span><em class="lic">IM26-00180</em></li>
+    </ul>
+    <p class="copy">© 2026 (주)경원모터스. 본 페이지는 제작 시안이며, 표시된 금액·조건은 상담 후 확정됩니다.</p>
+  </div>
+</footer>
+
+<!-- 하단 고정 CTA -->
+<div class="fixed-cta">
+  <div class="inner">
+    <a class="fc-call" href="tel:01054447944" aria-label="전화 상담 010-5444-7944">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>전화 상담<small>010-5444-7944</small></span>
+    </a>
+    <a class="fc-quote" href="#quote">견적 신청 바로가기</a>
+  </div>
+</div>
+
+<!-- 안내 모달 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <h3 id="modalTitle">접수 완료</h3>
+    <p>
+      상담 신청이 정상적으로 접수되었습니다.<br />
+      확인 후 담당자가 바로 연락드리겠습니다.
+    </p>
+    <div class="mock" id="mockSummary"></div>
+    <button type="button" id="closeModal">확인했습니다</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    /* 상담 접수 Google Apps Script 웹앱 URL */
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzx2xJDP4nw7vYZ3KmZyhBAN-fXt24ClAQR3E0afg53yi8yC9E5y6ScDrj71DjL7k9RCQ/exec';
+
+    var form = document.getElementById('quoteForm');
+    var modal = document.getElementById('modal');
+    var closeBtn = document.getElementById('closeModal');
+    var mock = document.getElementById('mockSummary');
+
+    function show(el, on) { el.classList.toggle('on', !!on); }
+    function markErr(el, on) { el.classList.toggle('err', !!on); }
+
+    // 연락처 자동 하이픈
+    var phone = document.getElementById('phone');
+    phone.addEventListener('input', function () {
+      var d = this.value.replace(/\D/g, '').slice(0, 11);
+      var out = d;
+      if (d.length > 3 && d.length <= 7) out = d.slice(0, 3) + '-' + d.slice(3);
+      else if (d.length > 7) out = d.slice(0, 3) + '-' + d.slice(3, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6);
+      this.value = out;
+    });
+
+    ['car', 'region', 'phone'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', function () {
+        markErr(el, false);
+        show(document.getElementById('err-' + id), false);
+      });
+    });
+    document.getElementById('agree').addEventListener('change', function () {
+      this.classList.remove('err');
+      show(document.getElementById('err-agree'), false);
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+
+      var car = document.getElementById('car');
+      if (!car.value.trim()) { markErr(car, true); show(document.getElementById('err-car'), true); ok = false; }
+
+      var region = document.getElementById('region');
+      if (!region.value.trim()) { markErr(region, true); show(document.getElementById('err-region'), true); ok = false; }
+
+      var digits = phone.value.replace(/\D/g, '');
+      if (digits.length < 9) { markErr(phone, true); show(document.getElementById('err-phone'), true); ok = false; }
+
+      var agree = document.getElementById('agree');
+      if (!agree.checked) { agree.classList.add('err'); show(document.getElementById('err-agree'), true); ok = false; }
+
+      if (!ok) {
+        var first = form.querySelector('.inp.err, input[type="checkbox"].err');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      var field = (form.querySelector('input[name="field"]:checked') || {}).value || '-';
+      var payload = {
+        category: field,
+        car: car.value.trim(),
+        region: region.value.trim(),
+        phone: phone.value,
+        agree: agree.checked ? '동의' : '미동의'
+      };
+
+      function openModal() {
+        mock.innerHTML =
+          '<b style="color:#c8d3e2">접수 내용</b><br />' +
+          '분야 : ' + payload.category + '<br />' +
+          '차량 : ' + payload.car + '<br />' +
+          '지역 : ' + payload.region + '<br />' +
+          '연락처 : ' + payload.phone;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('__') === 0) {
+        openModal();
+        return;
+      }
+
+      var btn = form.querySelector('.submit');
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '접수 중...';
+
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: new URLSearchParams(payload).toString()
+      }).then(function () {
+        form.reset();
+        openModal();
+      }).catch(function () {
+        alert('접수 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 010-5444-7944로 전화 주세요.');
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+
+    function close() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>
