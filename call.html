@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1020" />
+<title>전화 상담 연결 | 처음차안팀장 안상훈 팀장</title>
+<meta name="description" content="처음차안팀장 안상훈 팀장 전화 상담 연결 페이지입니다. 중고차 매입·구매·대차·수출 상담 010-5444-7944." />
+<style>
+  :root{
+    --navy-800:#0a1020;
+    --navy-700:#0e1729;
+    --gold:#e3bc63;
+    --gold-deep:#c99f3f;
+    --blue:#0b4fd6;
+    --blue-deep:#0840b0;
+    --kakao:#fee500;
+    --text:#111827;
+    --muted:#5b6472;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    background:
+      radial-gradient(800px 420px at 50% -140px, rgba(77,141,255,.22), transparent 70%),
+      radial-gradient(620px 360px at 100% 260px, rgba(227,188,99,.10), transparent 70%),
+      var(--navy-800);
+    color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    line-height:1.6;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .card{
+    width:100%;
+    max-width:440px;
+    background:#fff;
+    border-radius:26px;
+    padding:30px 24px 26px;
+    text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:13px;
+    font-weight:800;
+    color:var(--navy-700);
+    background:rgba(227,188,99,.22);
+    border:1px solid rgba(201,159,63,.45);
+    padding:5px 13px;
+    border-radius:999px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-deep)}
+  h1{
+    margin:14px 0 6px;
+    font-size:26px;
+    line-height:1.3;
+    font-weight:900;
+    letter-spacing:-.03em;
+    color:var(--navy-700);
+  }
+  .sub{
+    margin:0 0 20px;
+    font-size:15px;
+    color:var(--muted);
+  }
+  .call-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:18px 16px;
+    border-radius:18px;
+    background:linear-gradient(180deg,#1a63ea,var(--blue));
+    color:#fff;
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-.02em;
+    text-decoration:none;
+    box-shadow:0 12px 26px rgba(11,79,214,.35);
+    line-height:1.25;
+  }
+  .call-btn:active{transform:translateY(1px);background:var(--blue-deep)}
+  .call-btn .ico{font-size:23px;line-height:1}
+  .note{
+    margin:18px 0 0;
+    padding:13px 14px;
+    background:#f4f6fa;
+    border-radius:14px;
+    font-size:14px;
+    line-height:1.6;
+    color:#3c4554;
+  }
+  .note b{color:var(--navy-700)}
+  .kakao-row{
+    margin:12px 0 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:#3c4554;
+  }
+  .kakao-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--kakao);
+    color:#191919;
+    border:0;
+    border-radius:999px;
+    padding:7px 14px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:900;
+    cursor:pointer;
+    letter-spacing:0;
+  }
+  .kakao-chip:active{filter:brightness(.94)}
+  .landing-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    margin-top:18px;
+    padding:15px 14px;
+    border-radius:16px;
+    border:2px solid var(--navy-700);
+    background:#fff;
+    color:var(--navy-700);
+    font-size:16px;
+    font-weight:800;
+    text-decoration:none;
+    line-height:1.3;
+  }
+  .landing-btn:active{background:#f2f4f8}
+  .foot{
+    margin-top:20px;
+    font-size:12px;
+    line-height:1.6;
+    color:#8b94a3;
+  }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translate(-50%,20px);
+    background:#111827;
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    padding:10px 18px;
+    border-radius:999px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s,transform .2s;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:520px){
+    .card{padding:36px 32px 30px}
+    h1{font-size:29px}
+  }
+</style>
+</head>
+<body>
+  <main class="card" role="main">
+    <span class="badge"><span class="dot"></span>처음차안팀장 · 안상훈 팀장</span>
+    <h1>전화 상담 연결 중입니다</h1>
+    <p class="sub">잠시만 기다려 주세요. 전화 앱이 열리지 않으면 아래 버튼을 눌러 주세요.</p>
+
+    <a class="call-btn" href="tel:01054447944"><span class="ico">📞</span>010-5444-7944 바로 전화 걸기</a>
+
+    <p class="note">PC에서 보고 계신다면 위 번호로 전화 주시거나 <b>카톡 ID: mndsc</b>로 문의해 주세요.</p>
+
+    <div class="kakao-row">
+      <span>카톡 ID:</span>
+      <button type="button" class="kakao-chip" id="copyKakao">💬 mndsc · 복사하기</button>
+    </div>
+
+    <a class="landing-btn" href="https://mndsc1215-hash.github.io/landing-scrap-export/">중고차 매입·구매·대차 상담 페이지로 이동 →</a>
+
+    <p class="foot">(주)경원모터스 · 처음차안팀장 안상훈 팀장<br />인천광역시 서구 염곡로 52, 319호</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">카톡 ID mndsc를 복사했습니다</div>
+
+  <script>
+    // 블로그 배너를 누르면 이 페이지가 열리자마자 휴대폰 전화 앱으로 바로 연결을 시도합니다.
+    (function () {
+      try { window.location.href = "tel:01054447944"; } catch (e) {}
+    })();
+
+    // 카톡 ID 복사 (PC에서 카톡 검색에 붙여넣기용)
+    (function () {
+      var btn = document.getElementById('copyKakao');
+      var toast = document.getElementById('toast');
+      var timer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+      btn.addEventListener('click', function () {
+        var id = 'mndsc';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(id).then(function () {
+            showToast('카톡 ID mndsc를 복사했습니다');
+          }).catch(function () {
+            showToast(fallbackCopy(id) ? '카톡 ID mndsc를 복사했습니다' : '직접 복사해 주세요: mndsc');
+          });
+        } else {
+          showToast(fallbackCopy(id) ? '카톡 ID mndsc를 복사했습니다' : '직접 복사해 주세요: mndsc');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
